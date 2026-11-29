@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我最近的中国之旅 - Stefan Duprey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            min-height: 100vh;
+            padding: 40px 20px 60px;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 24px;
+            color: #007acc;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: #1a1a1a;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        section {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 22px 24px 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: #1a1a1a;
+            margin-bottom: 14px;
+            border-bottom: 2px solid #eef1f4;
+            padding-bottom: 8px;
+        }
+
+        /* Justified rows: each photo keeps its shape and the order is preserved */
+        .wall {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .wall::after {
+            content: "";
+            flex-grow: 999;
+        }
+
+        .wall a {
+            display: block;
+            height: 180px;
+            overflow: hidden;
+            border-radius: 5px;
+            background: #eef1f4;
+        }
+
+        .wall img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .wall a:hover img {
+            transform: scale(1.04);
+        }
+
+        @media (max-width: 600px) {
+            .wall a { height: 110px; }
+            section { padding: 16px; }
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .lightbox[hidden] {
+            display: none;
+        }
+
+        .lightbox img {
+            max-width: 92vw;
+            max-height: 88vh;
+            border-radius: 6px;
+        }
+
+        .lightbox button {
+            position: absolute;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 2.4rem;
+            cursor: pointer;
+            padding: 12px 18px;
+            opacity: 0.8;
+        }
+
+        .lightbox button:hover { opacity: 1; }
+        .lightbox .close { top: 10px; right: 10px; }
+        .lightbox .prev { left: 10px; top: 50%; transform: translateY(-50%); }
+        .lightbox .next { right: 10px; top: 50%; transform: translateY(-50%); }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <a class="back" href="../index.html">&larr; Stefan Duprey</a>
+        <h1>我最近的中国之旅</h1>
+
+<!-- GALLERY START -->
+        <section>
+            <h2>铁塔与古城</h2>
+            <div class="wall">
+                <a href="full/photo52_41.jpg" style="flex-grow:67;flex-basis:121px"><img src="thumbs/photo52_41.jpg" alt="铁塔与古城" width="469" height="700" loading="lazy"></a>
+                <a href="full/photo53_08.jpg" style="flex-grow:67;flex-basis:121px"><img src="thumbs/photo53_08.jpg" alt="铁塔与古城" width="471" height="700" loading="lazy"></a>
+                <a href="full/photo54_15.jpg" style="flex-grow:156;flex-basis:281px"><img src="thumbs/photo54_15.jpg" alt="铁塔与古城" width="700" height="448" loading="lazy"></a>
+                <a href="full/photo57_50.jpg" style="flex-grow:161;flex-basis:290px"><img src="thumbs/photo57_50.jpg" alt="铁塔与古城" width="700" height="434" loading="lazy"></a>
+                <a href="full/photo58_07.jpg" style="flex-grow:72;flex-basis:129px"><img src="thumbs/photo58_07.jpg" alt="铁塔与古城" width="501" height="700" loading="lazy"></a>
+                <a href="full/photo57_03.jpg" style="flex-grow:170;flex-basis:306px"><img src="thumbs/photo57_03.jpg" alt="铁塔与古城" width="700" height="412" loading="lazy"></a>
+                <a href="full/photo53_29.jpg" style="flex-grow:51;flex-basis:93px"><img src="thumbs/photo53_29.jpg" alt="铁塔与古城" width="360" height="700" loading="lazy"></a>
+                <a href="full/photo51_50.jpg" style="flex-grow:65;flex-basis:117px"><img src="thumbs/photo51_50.jpg" alt="铁塔与古城" width="454" height="700" loading="lazy"></a>
+                <a href="full/photo52_23.jpg" style="flex-grow:62;flex-basis:112px"><img src="thumbs/photo52_23.jpg" alt="铁塔与古城" width="434" height="700" loading="lazy"></a>
+                <a href="full/photo51_27.jpg" style="flex-grow:157;flex-basis:283px"><img src="thumbs/photo51_27.jpg" alt="铁塔与古城" width="700" height="445" loading="lazy"></a>
+                <a href="full/photo58_45.jpg" style="flex-grow:161;flex-basis:290px"><img src="thumbs/photo58_45.jpg" alt="铁塔与古城" width="700" height="434" loading="lazy"></a>
+                <a href="full/photo55_20.jpg" style="flex-grow:69;flex-basis:125px"><img src="thumbs/photo55_20.jpg" alt="铁塔与古城" width="485" height="700" loading="lazy"></a>
+                <a href="full/photo55_51.jpg" style="flex-grow:58;flex-basis:105px"><img src="thumbs/photo55_51.jpg" alt="铁塔与古城" width="408" height="700" loading="lazy"></a>
+            </div>
+        </section>
+        <section>
+            <h2>碑林与博物馆</h2>
+            <div class="wall">
+                <a href="full/photo30_57.jpg" style="flex-grow:210;flex-basis:378px"><img src="thumbs/photo30_57.jpg" alt="碑林与博物馆" width="700" height="333" loading="lazy"></a>
+                <a href="full/photo31_35.jpg" style="flex-grow:57;flex-basis:102px"><img src="thumbs/photo31_35.jpg" alt="碑林与博物馆" width="396" height="700" loading="lazy"></a>
+                <a href="full/photo32_02.jpg" style="flex-grow:68;flex-basis:123px"><img src="thumbs/photo32_02.jpg" alt="碑林与博物馆" width="479" height="700" loading="lazy"></a>
+                <a href="full/photo32_32.jpg" style="flex-grow:90;flex-basis:161px"><img src="thumbs/photo32_32.jpg" alt="碑林与博物馆" width="628" height="700" loading="lazy"></a>
+                <a href="full/photo33_31.jpg" style="flex-grow:57;flex-basis:103px"><img src="thumbs/photo33_31.jpg" alt="碑林与博物馆" width="401" height="700" loading="lazy"></a>
+                <a href="full/photo33_55.jpg" style="flex-grow:66;flex-basis:118px"><img src="thumbs/photo33_55.jpg" alt="碑林与博物馆" width="459" height="700" loading="lazy"></a>
+                <a href="full/photo34_19.jpg" style="flex-grow:184;flex-basis:332px"><img src="thumbs/photo34_19.jpg" alt="碑林与博物馆" width="700" height="380" loading="lazy"></a>
+                <a href="full/photo36_29.jpg" style="flex-grow:149;flex-basis:268px"><img src="thumbs/photo36_29.jpg" alt="碑林与博物馆" width="700" height="470" loading="lazy"></a>
+                <a href="full/photo37_12.jpg" style="flex-grow:69;flex-basis:124px"><img src="thumbs/photo37_12.jpg" alt="碑林与博物馆" width="484" height="700" loading="lazy"></a>
+            </div>
+        </section>
+        <section>
+            <h2>西安老街</h2>
+            <div class="wall">
+                <a href="full/photo25_38.jpg" style="flex-grow:158;flex-basis:284px"><img src="thumbs/photo25_38.jpg" alt="西安老街" width="700" height="444" loading="lazy"></a>
+                <a href="full/photo27_28.jpg" style="flex-grow:67;flex-basis:121px"><img src="thumbs/photo27_28.jpg" alt="西安老街" width="472" height="700" loading="lazy"></a>
+                <a href="full/photo24_50.jpg" style="flex-grow:154;flex-basis:278px"><img src="thumbs/photo24_50.jpg" alt="西安老街" width="700" height="454" loading="lazy"></a>
+                <a href="full/photo25_20.jpg" style="flex-grow:41;flex-basis:73px"><img src="thumbs/photo25_20.jpg" alt="西安老街" width="284" height="700" loading="lazy"></a>
+                <a href="full/photo29_42.jpg" style="flex-grow:48;flex-basis:86px"><img src="thumbs/photo29_42.jpg" alt="西安老街" width="333" height="700" loading="lazy"></a>
+                <a href="full/photo30_00.jpg" style="flex-grow:163;flex-basis:293px"><img src="thumbs/photo30_00.jpg" alt="西安老街" width="700" height="430" loading="lazy"></a>
+                <a href="full/photo10_39.jpg" style="flex-grow:166;flex-basis:299px"><img src="thumbs/photo10_39.jpg" alt="西安老街" width="700" height="421" loading="lazy"></a>
+                <a href="full/photo11_43.jpg" style="flex-grow:76;flex-basis:137px"><img src="thumbs/photo11_43.jpg" alt="西安老街" width="534" height="700" loading="lazy"></a>
+                <a href="full/photo02_43.jpg" style="flex-grow:193;flex-basis:347px"><img src="thumbs/photo02_43.jpg" alt="西安老街" width="700" height="363" loading="lazy"></a>
+                <a href="full/photo02_22.jpg" style="flex-grow:78;flex-basis:141px"><img src="thumbs/photo02_22.jpg" alt="西安老街" width="547" height="700" loading="lazy"></a>
+            </div>
+        </section>
+        <section>
+            <h2>城墙与钟鼓楼</h2>
+            <div class="wall">
+                <a href="full/photo14_16.jpg" style="flex-grow:171;flex-basis:308px"><img src="thumbs/photo14_16.jpg" alt="城墙与钟鼓楼" width="700" height="409" loading="lazy"></a>
+                <a href="full/photo15_21.jpg" style="flex-grow:72;flex-basis:130px"><img src="thumbs/photo15_21.jpg" alt="城墙与钟鼓楼" width="506" height="700" loading="lazy"></a>
+                <a href="full/photo16_23.jpg" style="flex-grow:67;flex-basis:121px"><img src="thumbs/photo16_23.jpg" alt="城墙与钟鼓楼" width="470" height="700" loading="lazy"></a>
+                <a href="full/photo13_13.jpg" style="flex-grow:196;flex-basis:352px"><img src="thumbs/photo13_13.jpg" alt="城墙与钟鼓楼" width="700" height="358" loading="lazy"></a>
+                <a href="full/photo17_22.jpg" style="flex-grow:171;flex-basis:308px"><img src="thumbs/photo17_22.jpg" alt="城墙与钟鼓楼" width="700" height="409" loading="lazy"></a>
+                <a href="full/photo26_06.jpg" style="flex-grow:138;flex-basis:249px"><img src="thumbs/photo26_06.jpg" alt="城墙与钟鼓楼" width="700" height="506" loading="lazy"></a>
+                <a href="full/photo35_09.jpg" style="flex-grow:120;flex-basis:217px"><img src="thumbs/photo35_09.jpg" alt="城墙与钟鼓楼" width="700" height="581" loading="lazy"></a>
+                <a href="full/photo34_51.jpg" style="flex-grow:60;flex-basis:108px"><img src="thumbs/photo34_51.jpg" alt="城墙与钟鼓楼" width="419" height="700" loading="lazy"></a>
+                <a href="full/photo26_19.jpg" style="flex-grow:68;flex-basis:122px"><img src="thumbs/photo26_19.jpg" alt="城墙与钟鼓楼" width="475" height="700" loading="lazy"></a>
+                <a href="full/photo30_41.jpg" style="flex-grow:79;flex-basis:141px"><img src="thumbs/photo30_41.jpg" alt="城墙与钟鼓楼" width="550" height="700" loading="lazy"></a>
+            </div>
+        </section>
+        <section>
+            <h2>西安夜景</h2>
+            <div class="wall">
+                <a href="full/photo20_02.jpg" style="flex-grow:171;flex-basis:308px"><img src="thumbs/photo20_02.jpg" alt="西安夜景" width="700" height="409" loading="lazy"></a>
+                <a href="full/photo22_04.jpg" style="flex-grow:142;flex-basis:255px"><img src="thumbs/photo22_04.jpg" alt="西安夜景" width="700" height="494" loading="lazy"></a>
+                <a href="full/photo21_42.jpg" style="flex-grow:223;flex-basis:401px"><img src="thumbs/photo21_42.jpg" alt="西安夜景" width="700" height="314" loading="lazy"></a>
+                <a href="full/photo21_17.jpg" style="flex-grow:223;flex-basis:401px"><img src="thumbs/photo21_17.jpg" alt="西安夜景" width="700" height="314" loading="lazy"></a>
+                <a href="full/photo22_44.jpg" style="flex-grow:162;flex-basis:292px"><img src="thumbs/photo22_44.jpg" alt="西安夜景" width="700" height="431" loading="lazy"></a>
+                <a href="full/photo12_37.jpg" style="flex-grow:293;flex-basis:527px"><img src="thumbs/photo12_37.jpg" alt="西安夜景" width="700" height="239" loading="lazy"></a>
+                <a href="full/photo19_38.jpg" style="flex-grow:168;flex-basis:302px"><img src="thumbs/photo19_38.jpg" alt="西安夜景" width="700" height="417" loading="lazy"></a>
+                <a href="full/photo19_13.jpg" style="flex-grow:66;flex-basis:118px"><img src="thumbs/photo19_13.jpg" alt="西安夜景" width="460" height="700" loading="lazy"></a>
+                <a href="full/photo18_48.jpg" style="flex-grow:81;flex-basis:145px"><img src="thumbs/photo18_48.jpg" alt="西安夜景" width="565" height="700" loading="lazy"></a>
+                <a href="full/photo20_45.jpg" style="flex-grow:117;flex-basis:210px"><img src="thumbs/photo20_45.jpg" alt="西安夜景" width="700" height="600" loading="lazy"></a>
+                <a href="full/photo18_15.jpg" style="flex-grow:84;flex-basis:151px"><img src="thumbs/photo18_15.jpg" alt="西安夜景" width="589" height="700" loading="lazy"></a>
+            </div>
+        </section>
+        <section>
+            <h2>市井生活</h2>
+            <div class="wall">
+                <a href="full/photo46_37.jpg" style="flex-grow:151;flex-basis:272px"><img src="thumbs/photo46_37.jpg" alt="市井生活" width="700" height="464" loading="lazy"></a>
+                <a href="full/photo42_59.jpg" style="flex-grow:152;flex-basis:274px"><img src="thumbs/photo42_59.jpg" alt="市井生活" width="700" height="460" loading="lazy"></a>
+                <a href="full/photo42_30.jpg" style="flex-grow:68;flex-basis:122px"><img src="thumbs/photo42_30.jpg" alt="市井生活" width="473" height="700" loading="lazy"></a>
+                <a href="full/photo42_43.jpg" style="flex-grow:94;flex-basis:168px"><img src="thumbs/photo42_43.jpg" alt="市井生活" width="655" height="700" loading="lazy"></a>
+                <a href="full/photo65_40.jpg" style="flex-grow:217;flex-basis:390px"><img src="thumbs/photo65_40.jpg" alt="市井生活" width="700" height="323" loading="lazy"></a>
+                <a href="full/photo50_12.jpg" style="flex-grow:162;flex-basis:291px"><img src="thumbs/photo50_12.jpg" alt="市井生活" width="700" height="433" loading="lazy"></a>
+                <a href="full/photo50_23.jpg" style="flex-grow:165;flex-basis:296px"><img src="thumbs/photo50_23.jpg" alt="市井生活" width="700" height="425" loading="lazy"></a>
+                <a href="full/photo44_42.jpg" style="flex-grow:154;flex-basis:277px"><img src="thumbs/photo44_42.jpg" alt="市井生活" width="700" height="455" loading="lazy"></a>
+                <a href="full/photo45_36.jpg" style="flex-grow:180;flex-basis:324px"><img src="thumbs/photo45_36.jpg" alt="市井生活" width="700" height="389" loading="lazy"></a>
+                <a href="full/photo45_48.jpg" style="flex-grow:70;flex-basis:127px"><img src="thumbs/photo45_48.jpg" alt="市井生活" width="493" height="700" loading="lazy"></a>
+                <a href="full/photo59_24.jpg" style="flex-grow:65;flex-basis:117px"><img src="thumbs/photo59_24.jpg" alt="市井生活" width="456" height="700" loading="lazy"></a>
+                <a href="full/photo59_10.jpg" style="flex-grow:70;flex-basis:125px"><img src="thumbs/photo59_10.jpg" alt="市井生活" width="488" height="700" loading="lazy"></a>
+                <a href="full/photo03_23.jpg" style="flex-grow:143;flex-basis:258px"><img src="thumbs/photo03_23.jpg" alt="市井生活" width="700" height="489" loading="lazy"></a>
+                <a href="full/photo03_44.jpg" style="flex-grow:159;flex-basis:287px"><img src="thumbs/photo03_44.jpg" alt="市井生活" width="700" height="439" loading="lazy"></a>
+                <a href="full/photo09_33.jpg" style="flex-grow:61;flex-basis:111px"><img src="thumbs/photo09_33.jpg" alt="市井生活" width="430" height="700" loading="lazy"></a>
+                <a href="full/photo05_30.jpg" style="flex-grow:66;flex-basis:120px"><img src="thumbs/photo05_30.jpg" alt="市井生活" width="465" height="700" loading="lazy"></a>
+                <a href="full/photo05_43.jpg" style="flex-grow:147;flex-basis:265px"><img src="thumbs/photo05_43.jpg" alt="市井生活" width="700" height="476" loading="lazy"></a>
+                <a href="full/photo02_57.jpg" style="flex-grow:68;flex-basis:122px"><img src="thumbs/photo02_57.jpg" alt="市井生活" width="475" height="700" loading="lazy"></a>
+                <a href="full/photo05_12.jpg" style="flex-grow:184;flex-basis:332px"><img src="thumbs/photo05_12.jpg" alt="市井生活" width="700" height="380" loading="lazy"></a>
+                <a href="full/photo05_54.jpg" style="flex-grow:68;flex-basis:122px"><img src="thumbs/photo05_54.jpg" alt="市井生活" width="475" height="700" loading="lazy"></a>
+                <a href="full/photo04_50.jpg" style="flex-grow:58;flex-basis:105px"><img src="thumbs/photo04_50.jpg" alt="市井生活" width="407" height="700" loading="lazy"></a>
+                <a href="full/photo04_05.jpg" style="flex-grow:64;flex-basis:115px"><img src="thumbs/photo04_05.jpg" alt="市井生活" width="449" height="700" loading="lazy"></a>
+                <a href="full/photo_09_04.jpg" style="flex-grow:64;flex-basis:115px"><img src="thumbs/photo_09_04.jpg" alt="市井生活" width="446" height="700" loading="lazy"></a>
+                <a href="full/photo00_03.jpg" style="flex-grow:167;flex-basis:301px"><img src="thumbs/photo00_03.jpg" alt="市井生活" width="700" height="419" loading="lazy"></a>
+                <a href="full/photo00_17.jpg" style="flex-grow:58;flex-basis:105px"><img src="thumbs/photo00_17.jpg" alt="市井生活" width="409" height="700" loading="lazy"></a>
+                <a href="full/photo46_55.jpg" style="flex-grow:72;flex-basis:130px"><img src="thumbs/photo46_55.jpg" alt="市井生活" width="506" height="700" loading="lazy"></a>
+                <a href="full/photo47_21.jpg" style="flex-grow:150;flex-basis:270px"><img src="thumbs/photo47_21.jpg" alt="市井生活" width="700" height="467" loading="lazy"></a>
+                <a href="full/photo48_55.jpg" style="flex-grow:66;flex-basis:118px"><img src="thumbs/photo48_55.jpg" alt="市井生活" width="460" height="700" loading="lazy"></a>
+                <a href="full/photo10_18.jpg" style="flex-grow:68;flex-basis:123px"><img src="thumbs/photo10_18.jpg" alt="市井生活" width="478" height="700" loading="lazy"></a>
+                <a href="full/photo48_12.jpg" style="flex-grow:67;flex-basis:120px"><img src="thumbs/photo48_12.jpg" alt="市井生活" width="466" height="700" loading="lazy"></a>
+                <a href="full/photo48_27.jpg" style="flex-grow:152;flex-basis:273px"><img src="thumbs/photo48_27.jpg" alt="市井生活" width="700" height="461" loading="lazy"></a>
+                <a href="full/photo47_47.jpg" style="flex-grow:237;flex-basis:427px"><img src="thumbs/photo47_47.jpg" alt="市井生活" width="700" height="295" loading="lazy"></a>
+                <a href="full/photo56_14.jpg" style="flex-grow:63;flex-basis:114px"><img src="thumbs/photo56_14.jpg" alt="市井生活" width="442" height="700" loading="lazy"></a>
+            </div>
+        </section>
+        <section>
+            <h2>新城风貌</h2>
+            <div class="wall">
+                <a href="full/photo01_20.jpg" style="flex-grow:134;flex-basis:242px"><img src="thumbs/photo01_20.jpg" alt="新城风貌" width="700" height="521" loading="lazy"></a>
+                <a href="full/photo01_31.jpg" style="flex-grow:429;flex-basis:773px"><img src="thumbs/photo01_31.jpg" alt="新城风貌" width="700" height="163" loading="lazy"></a>
+                <a href="full/photo01_55.jpg" style="flex-grow:959;flex-basis:1726px"><img src="thumbs/photo01_55.jpg" alt="新城风貌" width="700" height="73" loading="lazy"></a>
+                <a href="full/photo06_33.jpg" style="flex-grow:167;flex-basis:300px"><img src="thumbs/photo06_33.jpg" alt="新城风貌" width="700" height="420" loading="lazy"></a>
+                <a href="full/photo06_58.jpg" style="flex-grow:258;flex-basis:465px"><img src="thumbs/photo06_58.jpg" alt="新城风貌" width="700" height="271" loading="lazy"></a>
+                <a href="full/photo07_14.jpg" style="flex-grow:243;flex-basis:437px"><img src="thumbs/photo07_14.jpg" alt="新城风貌" width="700" height="288" loading="lazy"></a>
+                <a href="full/photo35_32.jpg" style="flex-grow:205;flex-basis:368px"><img src="thumbs/photo35_32.jpg" alt="新城风貌" width="700" height="342" loading="lazy"></a>
+                <a href="full/photo37_58.jpg" style="flex-grow:83;flex-basis:149px"><img src="thumbs/photo37_58.jpg" alt="新城风貌" width="579" height="700" loading="lazy"></a>
+                <a href="full/photo38_22.jpg" style="flex-grow:153;flex-basis:275px"><img src="thumbs/photo38_22.jpg" alt="新城风貌" width="700" height="459" loading="lazy"></a>
+                <a href="full/photo39_15.jpg" style="flex-grow:84;flex-basis:151px"><img src="thumbs/photo39_15.jpg" alt="新城风貌" width="587" height="700" loading="lazy"></a>
+                <a href="full/photo39_29.jpg" style="flex-grow:163;flex-basis:294px"><img src="thumbs/photo39_29.jpg" alt="新城风貌" width="700" height="429" loading="lazy"></a>
+                <a href="full/photo39_50.jpg" style="flex-grow:150;flex-basis:270px"><img src="thumbs/photo39_50.jpg" alt="新城风貌" width="700" height="467" loading="lazy"></a>
+                <a href="full/photo40_24.jpg" style="flex-grow:152;flex-basis:273px"><img src="thumbs/photo40_24.jpg" alt="新城风貌" width="700" height="461" loading="lazy"></a>
+                <a href="full/photo40_47.jpg" style="flex-grow:195;flex-basis:351px"><img src="thumbs/photo40_47.jpg" alt="新城风貌" width="700" height="359" loading="lazy"></a>
+                <a href="full/photo41_04.jpg" style="flex-grow:162;flex-basis:292px"><img src="thumbs/photo41_04.jpg" alt="新城风貌" width="700" height="432" loading="lazy"></a>
+                <a href="full/photo41_23.jpg" style="flex-grow:154;flex-basis:277px"><img src="thumbs/photo41_23.jpg" alt="新城风貌" width="700" height="455" loading="lazy"></a>
+            </div>
+        </section>
+<!-- GALLERY END -->
+    </div>
+
+    <div class="lightbox" id="lightbox" hidden>
+        <button class="close" aria-label="关闭">&times;</button>
+        <button class="prev" aria-label="上一张">&#8249;</button>
+        <img alt="">
+        <button class="next" aria-label="下一张">&#8250;</button>
+    </div>
+
+    <script>
+        (function () {
+            var links = Array.prototype.slice.call(document.querySelectorAll('.wall a'));
+            var box = document.getElementById('lightbox');
+            var img = box.querySelector('img');
+            var i = 0;
+            function show(n) {
+                i = (n + links.length) % links.length;
+                img.src = links[i].href;
+                img.alt = links[i].querySelector('img').alt;
+                box.hidden = false;
+            }
+            links.forEach(function (a, n) {
+                a.addEventListener('click', function (e) { e.preventDefault(); show(n); });
+            });
+            box.querySelector('.close').onclick = function () { box.hidden = true; };
+            box.querySelector('.prev').onclick = function (e) { e.stopPropagation(); show(i - 1); };
+            box.querySelector('.next').onclick = function (e) { e.stopPropagation(); show(i + 1); };
+            box.addEventListener('click', function (e) { if (e.target === box) box.hidden = true; });
+            document.addEventListener('keydown', function (e) {
+                if (box.hidden) return;
+                if (e.key === 'Escape') box.hidden = true;
+                if (e.key === 'ArrowLeft') show(i - 1);
+                if (e.key === 'ArrowRight') show(i + 1);
+            });
+        })();
+    </script>
+</body>
+</html>
