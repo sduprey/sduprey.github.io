@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo organizer – 中国之旅</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px; background: #f5f5f5; color: #333;
+         font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  h1 { font-size: 1.4rem; margin: 0 0 6px; }
+  .help { color: #666; font-size: 0.9rem; margin: 0 0 18px; line-height: 1.5; }
+  .layout { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+  .chapter { background: #fff; border-radius: 10px; padding: 12px 14px 14px; margin-bottom: 16px;
+             box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .chapter.hidden-bin { background: #fbecec; }
+  .chapter-head { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .chapter-head input { flex: 1; font-size: 1.05rem; font-weight: bold; border: 1px solid transparent;
+                        border-radius: 6px; padding: 4px 6px; background: transparent; }
+  .chapter-head input:hover, .chapter-head input:focus { border-color: #ccd; background: #fff; }
+  .chapter-head .count { color: #999; font-size: 0.85rem; }
+  .chapter-head button { border: none; background: #eee; border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+  .chapter-head button:hover { background: #ddd; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 8px; min-height: 90px; padding: 4px;
+           border: 2px dashed transparent; border-radius: 8px; }
+  .tiles.over { border-color: #007acc; }
+  .tile { position: relative; width: 120px; height: 90px; border-radius: 6px; overflow: hidden;
+          cursor: grab; background: #ddd; flex-shrink: 0; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+  .tile.dragging { opacity: 0.3; }
+  .tile.before { box-shadow: -4px 0 0 #007acc; }
+  .tile.after { box-shadow: 4px 0 0 #007acc; }
+  .tile .x { position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%;
+             border: none; background: rgba(0,0,0,0.6); color: #fff; cursor: pointer; font-size: 14px;
+             line-height: 22px; padding: 0; display: none; }
+  .tile:hover .x { display: block; }
+  .tile .n { position: absolute; bottom: 3px; left: 3px; background: rgba(0,0,0,0.6); color: #fff;
+             font-size: 11px; padding: 1px 5px; border-radius: 4px; }
+  .side { position: sticky; top: 20px; background: #fff; border-radius: 10px; padding: 14px;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .side textarea { width: 100%; height: 50vh; font-family: Menlo, monospace; font-size: 12px; }
+  .side button { margin: 6px 6px 0 0; padding: 7px 12px; border: none; border-radius: 6px;
+                 background: #007acc; color: #fff; cursor: pointer; }
+  .side button.secondary { background: #eee; color: #333; }
+  .chaplist { list-style: none; margin: 8px 0 16px; padding: 0; }
+  .chaplist li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin-bottom: 4px;
+                 background: #f3f5f8; border-radius: 6px; cursor: grab; user-select: none; }
+  .chaplist li:hover { background: #e7edf4; }
+  .chaplist li.dragging { opacity: 0.4; }
+  .chaplist li.above { box-shadow: 0 -3px 0 #007acc; }
+  .chaplist li.below { box-shadow: 0 3px 0 #007acc; }
+  .chaplist .num { width: 18px; color: #007acc; font-weight: bold; text-align: right; }
+  .chaplist img, .chaplist .noimg { width: 44px; height: 32px; object-fit: cover; border-radius: 4px; background: #ddd; }
+  .chaplist .t { flex: 1; font-weight: bold; }
+  .chaplist .c { color: #999; font-size: 0.8rem; }
+  .side textarea { height: 30vh; }
+  .side .msg { font-size: 0.85rem; color: #2a7a2a; min-height: 1.2em; margin-top: 6px; }
+  .add { margin-bottom: 16px; padding: 8px 14px; border: none; border-radius: 6px; background: #007acc;
+         color: #fff; cursor: pointer; }
+  .preview { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: flex;
+             align-items: center; justify-content: center; z-index: 10; }
+  .preview[hidden] { display: none; }
+  .preview img { max-width: 94vw; max-height: 92vh; }
+</style>
+</head>
+<body>
+<h1>Photo organizer – 我最近的中国之旅</h1>
+<p class="help">
+  <b>Drag and drop</b> photos to reorder them or move them between chapters ·
+  <b>×</b> hides a photo (it goes to "Hidden photos"; × again brings it back) ·
+  <b>double-click</b> to see it large ·
+  click a chapter title to rename it.<br>
+  When done: <b>Copy</b>, paste into <code>china_trip/order.txt</code>, then run
+  <code>python3 china_trip/build_gallery.py</code> (or ask Claude to).
+  Your changes are saved automatically in this browser.
+</p>
+<div class="layout">
+  <div>
+    <button class="add" id="addChapter">+ New chapter</button>
+    <div id="chapters"></div>
+  </div>
+  <div class="side">
+    <b>Chapter order</b> <span style="color:#888;font-size:0.85rem">— drag to reorder, click to jump</span>
+    <ol id="chapList" class="chaplist"></ol>
+    <b>order.txt</b>
+    <textarea id="out" spellcheck="false"></textarea>
+    <div>
+      <button id="copy">Copy</button>
+      <button class="secondary" id="load">Load text</button>
+      <button class="secondary" id="reset">Reset</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+<div class="preview" id="preview" hidden><img alt=""></div>
+
+<script>
+const ALL = ["photo00_03.jpg", "photo00_17.jpg", "photo00_56.jpg", "photo01_20.jpg", "photo01_31.jpg", "photo01_55.jpg", "photo02_22.jpg", "photo02_43.jpg", "photo02_57.jpg", "photo03_23.jpg", "photo03_44.jpg", "photo04_05.jpg", "photo04_50.jpg", "photo05_12.jpg", "photo05_30.jpg", "photo05_43.jpg", "photo05_54.jpg", "photo06_33.jpg", "photo06_58.jpg", "photo07_14.jpg", "photo09_33.jpg", "photo10_18.jpg", "photo10_39.jpg", "photo11_43.jpg", "photo12_37.jpg", "photo13_13.jpg", "photo13_49.jpg", "photo14_16.jpg", "photo15_21.jpg", "photo16_23.jpg", "photo17_22.jpg", "photo18_15.jpg", "photo18_48.jpg", "photo19_13.jpg", "photo19_38.jpg", "photo20_02.jpg", "photo20_45.jpg", "photo21_17.jpg", "photo21_42.jpg", "photo22_04.jpg", "photo22_44.jpg", "photo24_50.jpg", "photo25_20.jpg", "photo25_38.jpg", "photo26_06.jpg", "photo26_19.jpg", "photo27_28.jpg", "photo29_42.jpg", "photo30_00.jpg", "photo30_41.jpg", "photo30_57.jpg", "photo31_35.jpg", "photo32_02.jpg", "photo32_32.jpg", "photo33_31.jpg", "photo33_55.jpg", "photo34_19.jpg", "photo34_51.jpg", "photo35_09.jpg", "photo35_32.jpg", "photo36_16.jpg", "photo36_29.jpg", "photo37_12.jpg", "photo37_58.jpg", "photo38_22.jpg", "photo39_15.jpg", "photo39_29.jpg", "photo39_50.jpg", "photo40_24.jpg", "photo40_47.jpg", "photo41_04.jpg", "photo41_23.jpg", "photo42_30.jpg", "photo42_43.jpg", "photo42_59.jpg", "photo44_42.jpg", "photo45_36.jpg", "photo45_48.jpg", "photo46_37.jpg", "photo46_55.jpg", "photo47_21.jpg", "photo47_47.jpg", "photo48_12.jpg", "photo48_27.jpg", "photo48_55.jpg", "photo50_12.jpg", "photo50_23.jpg", "photo51_27.jpg", "photo51_50.jpg", "photo52_23.jpg", "photo52_41.jpg", "photo53_08.jpg", "photo53_29.jpg", "photo54_15.jpg", "photo55_20.jpg", "photo55_51.jpg", "photo56_14.jpg", "photo57_03.jpg", "photo57_50.jpg", "photo58_07.jpg", "photo58_45.jpg", "photo59_10.jpg", "photo59_24.jpg", "photo65_40.jpg", "photo_09_04.jpg"];
+const INITIAL = "# 西安夜景\nphoto20_02.jpg\nphoto22_04.jpg\nphoto21_42.jpg\nphoto21_17.jpg\nphoto22_44.jpg\nphoto12_37.jpg\nphoto19_38.jpg\nphoto19_13.jpg\nphoto18_48.jpg\nphoto20_45.jpg\nphoto18_15.jpg\n# 城墙与钟鼓楼\nphoto14_16.jpg\nphoto15_21.jpg\nphoto16_23.jpg\nphoto13_13.jpg\nphoto13_49.jpg\nphoto17_22.jpg\nphoto26_06.jpg\nphoto35_09.jpg\nphoto34_51.jpg\nphoto26_19.jpg\nphoto30_41.jpg\n# 碑林与博物馆\nphoto30_57.jpg\nphoto31_35.jpg\nphoto32_02.jpg\nphoto32_32.jpg\nphoto33_31.jpg\nphoto33_55.jpg\nphoto34_19.jpg\nphoto36_16.jpg\nphoto36_29.jpg\nphoto37_12.jpg\n# 西安老街\nphoto25_38.jpg\nphoto27_28.jpg\nphoto24_50.jpg\nphoto25_20.jpg\nphoto29_42.jpg\nphoto30_00.jpg\nphoto10_39.jpg\nphoto11_43.jpg\nphoto02_43.jpg\nphoto02_22.jpg\nphoto00_56.jpg\n# 铁塔与古城\nphoto52_41.jpg\nphoto53_08.jpg\nphoto54_15.jpg\nphoto57_50.jpg\nphoto58_07.jpg\nphoto57_03.jpg\nphoto53_29.jpg\nphoto51_50.jpg\nphoto52_23.jpg\nphoto51_27.jpg\nphoto58_45.jpg\nphoto55_20.jpg\nphoto55_51.jpg\n# 市井生活\nphoto46_37.jpg\nphoto42_59.jpg\nphoto42_30.jpg\nphoto42_43.jpg\nphoto65_40.jpg\nphoto50_12.jpg\nphoto50_23.jpg\nphoto44_42.jpg\nphoto45_36.jpg\nphoto45_48.jpg\nphoto59_24.jpg\nphoto59_10.jpg\nphoto03_23.jpg\nphoto03_44.jpg\nphoto09_33.jpg\nphoto05_30.jpg\nphoto05_43.jpg\nphoto02_57.jpg\nphoto05_12.jpg\nphoto05_54.jpg\nphoto04_50.jpg\nphoto04_05.jpg\nphoto_09_04.jpg\nphoto00_03.jpg\nphoto00_17.jpg\nphoto46_55.jpg\nphoto47_21.jpg\nphoto48_55.jpg\nphoto10_18.jpg\nphoto48_12.jpg\nphoto48_27.jpg\nphoto47_47.jpg\nphoto56_14.jpg\n# 新城风貌\nphoto01_20.jpg\nphoto01_31.jpg\nphoto01_55.jpg\nphoto06_33.jpg\nphoto06_58.jpg\nphoto07_14.jpg\nphoto35_32.jpg\nphoto37_58.jpg\nphoto38_22.jpg\nphoto39_15.jpg\nphoto39_29.jpg\nphoto39_50.jpg\nphoto40_24.jpg\nphoto40_47.jpg\nphoto41_04.jpg\nphoto41_23.jpg\n";
+const KEY = 'china_trip_order_v1';
+const HIDDEN = '__hidden__';
+const NUM = Object.fromEntries(ALL.map((f, i) => [f, i + 1]));
+
+const chaptersEl = document.getElementById('chapters');
+const out = document.getElementById('out');
+const msg = document.getElementById('msg');
+let dragged = null;
+
+function parse(text) {
+  const chapters = [];
+  let cur = null;
+  const seen = new Set();
+  text.split('\n').map(l => l.trim()).filter(Boolean).forEach(l => {
+    if (l.startsWith('#')) { cur = { title: l.replace(/^#+/, '').trim(), photos: [] }; chapters.push(cur); }
+    else if (NUM[l] && !seen.has(l)) {
+      if (!cur) { cur = { title: 'Untitled', photos: [] }; chapters.push(cur); }
+      cur.photos.push(l); seen.add(l);
+    }
+  });
+  const hidden = ALL.filter(f => !seen.has(f));
+  return { chapters, hidden };
+}
+
+function makeTile(f) {
+  const t = document.createElement('div');
+  t.className = 'tile'; t.draggable = true; t.dataset.f = f;
+  t.innerHTML = `<img src="full/${f}" loading="lazy" alt=""><span class="n">${NUM[f]}</span><button class="x" title="Hide / restore">×</button>`;
+  t.addEventListener('dragstart', e => { dragged = t; t.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', f); });
+  t.addEventListener('dragend', () => { t.classList.remove('dragging'); clearMarks(); dragged = null; sync(); });
+  t.addEventListener('dblclick', () => { const p = document.getElementById('preview'); p.querySelector('img').src = `full/${f}`; p.hidden = false; });
+  t.querySelector('.x').addEventListener('click', e => {
+    e.stopPropagation();
+    const bin = document.querySelector('.hidden-bin .tiles');
+    if (t.parentElement === bin) {
+      const first = document.querySelector('.chapter:not(.hidden-bin) .tiles');
+      if (first) first.appendChild(t);
+    } else bin.appendChild(t);
+    sync();
+  });
+  return t;
+}
+
+function clearMarks() { document.querySelectorAll('.before,.after,.over').forEach(el => el.classList.remove('before', 'after', 'over')); }
+
+function makeChapter(title, photos, isHidden) {
+  const c = document.createElement('div');
+  c.className = 'chapter' + (isHidden ? ' hidden-bin' : '');
+  const head = document.createElement('div');
+  head.className = 'chapter-head';
+  if (isHidden) {
+    head.innerHTML = `<b style="flex:1">Hidden photos (not on the page)</b><span class="count"></span>`;
+  } else {
+    head.innerHTML = `<input value=""><span class="count"></span><button data-a="up" title="Move up">↑</button><button data-a="down" title="Move down">↓</button><button data-a="del" title="Delete chapter (photos go to Hidden)">Delete</button>`;
+    head.querySelector('input').value = title;
+    head.querySelector('input').addEventListener('input', sync);
+    head.addEventListener('click', e => {
+      const a = e.target.dataset && e.target.dataset.a; if (!a) return;
+      if (a === 'up' && c.previousElementSibling) chaptersEl.insertBefore(c, c.previousElementSibling);
+      if (a === 'down') { const n = c.nextElementSibling; if (n && !n.classList.contains('hidden-bin')) chaptersEl.insertBefore(n, c); }
+      if (a === 'del') {
+        const bin = document.querySelector('.hidden-bin .tiles');
+        c.querySelectorAll('.tile').forEach(t => bin.appendChild(t));
+        c.remove();
+      }
+      sync();
+    });
+  }
+  const tiles = document.createElement('div');
+  tiles.className = 'tiles';
+  photos.forEach(f => tiles.appendChild(makeTile(f)));
+  tiles.addEventListener('dragover', e => {
+    if (!dragged) return;
+    e.preventDefault(); clearMarks();
+    const t = e.target.closest('.tile');
+    if (t && t !== dragged) {
+      const r = t.getBoundingClientRect();
+      t.classList.add(e.clientX < r.left + r.width / 2 ? 'before' : 'after');
+    } else tiles.classList.add('over');
+  });
+  tiles.addEventListener('dragleave', e => { if (!tiles.contains(e.relatedTarget)) clearMarks(); });
+  tiles.addEventListener('drop', e => {
+    e.preventDefault(); if (!dragged) return;
+    const t = e.target.closest('.tile');
+    if (t && t !== dragged) {
+      const r = t.getBoundingClientRect();
+      tiles.insertBefore(dragged, e.clientX < r.left + r.width / 2 ? t : t.nextSibling);
+    } else if (!t) tiles.appendChild(dragged);
+    clearMarks(); sync();
+  });
+  c.append(head, tiles);
+  return c;
+}
+
+function render(state) {
+  chaptersEl.innerHTML = '';
+  state.chapters.forEach(ch => chaptersEl.appendChild(makeChapter(ch.title, ch.photos, false)));
+  chaptersEl.appendChild(makeChapter('', state.hidden, true));
+  sync();
+}
+
+function serialize() {
+  const lines = [];
+  document.querySelectorAll('.chapter:not(.hidden-bin)').forEach(c => {
+    lines.push('# ' + (c.querySelector('input').value.trim() || 'Untitled'));
+    c.querySelectorAll('.tile').forEach(t => lines.push(t.dataset.f));
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+
+function sync() {
+  document.querySelectorAll('.chapter').forEach(c => { c.querySelector('.count').textContent = c.querySelectorAll('.tile').length + ' photos'; });
+  out.value = serialize();
+  try { localStorage.setItem(KEY, out.value); } catch (e) {}
+  renderChapList();
+}
+
+// ---- Chapter order panel (drag chapters by their name) ----
+const chapList = document.getElementById('chapList');
+let draggedChap = null;
+function renderChapList() {
+  chapList.innerHTML = '';
+  document.querySelectorAll('.chapter:not(.hidden-bin)').forEach((c, i) => {
+    const li = document.createElement('li');
+    li.draggable = true;
+    const first = c.querySelector('.tile');
+    const title = c.querySelector('input').value.trim() || 'Untitled';
+    li.innerHTML = `<span class="num">${i + 1}</span>` +
+      (first ? `<img src="full/${first.dataset.f}" alt="">` : '<span class="noimg"></span>') +
+      `<span class="t"></span><span class="c">${c.querySelectorAll('.tile').length}</span>`;
+    li.querySelector('.t').textContent = title;
+    li.addEventListener('dragstart', e => { draggedChap = c; li.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', title); });
+    li.addEventListener('dragend', () => { draggedChap = null; sync(); });
+    li.addEventListener('dragover', e => {
+      if (!draggedChap) return;
+      e.preventDefault();
+      chapList.querySelectorAll('li').forEach(x => x.classList.remove('above', 'below'));
+      const r = li.getBoundingClientRect();
+      li.classList.add(e.clientY < r.top + r.height / 2 ? 'above' : 'below');
+    });
+    li.addEventListener('drop', e => {
+      e.preventDefault();
+      if (!draggedChap || draggedChap === c) return;
+      const r = li.getBoundingClientRect();
+      chaptersEl.insertBefore(draggedChap, e.clientY < r.top + r.height / 2 ? c : c.nextSibling);
+      sync();
+    });
+    li.addEventListener('click', () => c.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    chapList.appendChild(li);
+  });
+}
+
+document.getElementById('addChapter').onclick = () => {
+  const c = makeChapter('New chapter', [], false);
+  chaptersEl.insertBefore(c, document.querySelector('.hidden-bin'));
+  c.querySelector('input').select(); sync();
+};
+document.getElementById('copy').onclick = () => {
+  out.select();
+  const done = () => { msg.textContent = 'Copied! Paste it into china_trip/order.txt'; };
+  if (navigator.clipboard) navigator.clipboard.writeText(out.value).then(done, () => { document.execCommand('copy'); done(); });
+  else { document.execCommand('copy'); done(); }
+};
+document.getElementById('load').onclick = () => { render(parse(out.value)); msg.textContent = 'Text loaded.'; };
+document.getElementById('reset').onclick = () => { render(parse(INITIAL)); msg.textContent = 'Back to the initial order.'; };
+document.getElementById('preview').onclick = e => { e.currentTarget.hidden = true; };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('preview').hidden = true; });
+
+let saved = null;
+try { saved = localStorage.getItem(KEY); } catch (e) {}
+render(parse(saved || INITIAL));
+</script>
+</body>
+</html>
